@@ -57,14 +57,14 @@ describe('WORKOUT_PLAN', () => {
     })
   })
 
-  it('weights are the default every day; Pilates is only ever Option B', () => {
+  it('weights are the default every day; mat sessions are only ever Option B', () => {
     WORKOUT_PLAN.forEach(w => {
       expect(w.days.every(d => d.type !== 'Pilates')).toBe(true)
       const withB = w.days.filter(d => d.alts?.length)
-      expect(withB.map(d => d.slot)).toEqual(['Day 5', 'Day 6'])
+      expect(withB.map(d => d.slot)).toEqual(['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6'])
       withB.forEach(d => {
         expect(d.altType).toBe('Pilates')
-        expect(d.altLabel).toMatch(/^Option B: Pilates/)
+        expect(d.altLabel).toMatch(/^Option B: (Pilates|Ballerina)/)
       })
     })
   })
