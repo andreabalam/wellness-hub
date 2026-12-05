@@ -24,12 +24,15 @@ export const SYNC_DIRTY_RECORDS_KEY = 'whub_sync_dirty_records_v1' // Record<rec
 
 // ── Device-local state ──
 export const DRAFT_KEY = 'whub_workout_draft_v1' // workout in progress
+export const STRESS_ALERT_KEY = 'whub_stress_alert_v1' // { on, thresholdMin } + per-day nudge dismissals
 export const SEEDED_KEY = 'whub_grocery_initialized_v1' // grocery list seeded once
 
 // ── Caches (derived / re-fetchable — not in backups) ──
 export const BUILTIN_CACHE_KEY = 'whub_builtin_recipes_v1' // built-in recipe catalog
 export const READINESS_CACHE_KEY = 'whub_oura_readiness_v1' // Oura readiness per day
 export const CYCLE_CACHE_KEY = 'whub_oura_cycle_v1' // Oura temperature cycle estimate
+export const STRESS_CACHE_KEY = 'whub_oura_stress_v1' // Record<date, StressDay>: Oura daily stress
+export const STRESS_HISTORY_SYNC_KEY = 'whub_oura_stress_sync_v1' // last 8-week stress backfill (ms)
 export const HISTORY_SYNC_KEY = 'whub_oura_history_sync_v1' // last Oura workout backfill (ms)
 export const IMPORT_STAMP_KEY = 'whub_oura_import_v1' // Record<date, { wk?: number; med?: number }>
 export const TOMBSTONE_KEY = 'whub_oura_dismissed_v1' // Record<date, string[]>: Oura sessions the user removed

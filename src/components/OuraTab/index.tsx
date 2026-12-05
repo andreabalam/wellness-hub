@@ -20,6 +20,7 @@ import {
   type OuraStress,
   type OuraResilience,
 } from '../../lib/oura'
+import { stressColor } from '../../lib/stress'
 import { addDaysToKey, fromKey, todayKey } from '../../lib/dateKey'
 
 // ── Date helpers ──────────────────────────────────────────────────
@@ -55,13 +56,6 @@ function scoreColor(score: number): string {
 function spo2Color(avg: number): string {
   if (avg >= 95) return 'var(--green-light)'
   if (avg >= 91) return 'var(--amber-light)'
-  return 'var(--coral-light)'
-}
-
-function stressColor(summary: string | null): string {
-  if (!summary || summary === 'no_data') return 'var(--muted)'
-  if (summary === 'restored') return 'var(--green-light)'
-  if (summary === 'normal') return 'var(--teal-light)'
   return 'var(--coral-light)'
 }
 
