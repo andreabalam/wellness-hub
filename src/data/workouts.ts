@@ -42,12 +42,12 @@ export interface PlanNote {
  * weeks don't carry this version is treated as outdated and the built-in plan
  * is shown instead — so a new release actually reaches signed-in users.
  */
-export const WORKOUT_PLAN_VERSION = 3
+export const WORKOUT_PLAN_VERSION = 4
 
 // ── Cycle-synced plan builders ───────────────────────────────────
 // A 6-workout rotation, followed in order from where you left off (not by
-// weekday): 2 lower, 2 upper, 1 full body, 1 conditioning; Days 5 and 6 have
-// Pilates as Option B. Same structure every week; each cycle phase only adjusts sets,
+// weekday): 2 lower, 2 upper, 1 full body, 1 conditioning. Every day has a
+// lighter Option B: ballet-inspired on Days 1-4, Pilates on Days 5 and 6. Same structure every week; each cycle phase only adjusts sets,
 // conditioning intensity and the swap options. Research (Colenso-Semple 2023,
 // McNulty 2020) finds no reliable phase effect on strength or hypertrophy, so
 // the plan trains all month and adjusts by symptoms rather than switching
@@ -112,6 +112,108 @@ const PILATES_B: Exercise[] = [
   ex("Child's pose to cat-cow flow", '3 min', 'Flow slowly between the two to finish.'),
 ]
 
+// Ballet-inspired Option Bs: light (or no) weights, high reps, slow control.
+// Great for balance, hip mobility, posture and muscular endurance; they don't
+// build strength like the weighted days, so they're a swap, not the default.
+const BALLERINA_GLUTES_HAMS: Exercise[] = [
+  ex(
+    'Warm-up: leg swings + pliés',
+    '3 min',
+    'Hand on a chair or counter as a barre. 10 leg swings front-back per side, then 10 slow pliés in first position.',
+  ),
+  ex(
+    'Arabesque hinge',
+    '3×12 per side',
+    'Standing on one leg, hinge forward as the other leg reaches long behind you until body and leg form a line. Fingertips on the barre if needed. Squeeze the standing glute to come up.',
+  ),
+  ex(
+    'Standing attitude lifts',
+    '3×15 per side',
+    'Hold the barre, working knee bent and turned out behind you at hip height. Lift a few inches and lower without arching the lower back.',
+  ),
+  ex(
+    'Bridge with leg extension',
+    '3×10 per side',
+    'Bridge up, extend one leg long at knee height, hold 2s, lower the hips with the leg still extended. Hips stay level.',
+  ),
+  ex(
+    'Prone heel squeezes',
+    '3×20',
+    'Face down, knees wide and bent, heels touching. Lift the knees slightly and squeeze the heels together in small pulses.',
+  ),
+  ex(
+    'Standing hamstring curl pulses',
+    '3×20 per side',
+    'Hold the barre, hinge slightly. Curl one heel toward your butt in small pulses, knee pointing down. Ankle weight optional.',
+  ),
+]
+
+const BALLERINA_ARMS: Exercise[] = [
+  ex(
+    'Warm-up: arm circles + cat-cow',
+    '3 min',
+    'Small to big arm circles 30s each way, then 1 min of slow cat-cow.',
+  ),
+  ex(
+    'Port de bras (2-3 lb)',
+    '3×8 slow sequences',
+    'Flow the arms through first, second, fifth (overhead) and back to first, staying long and soft. Shoulders down, ribs closed.',
+  ),
+  ex(
+    'Push-ups, 3s down',
+    '3×8-12',
+    'Same incline as your Day 2 push-ups or one step easier. Elbows hug the ribs like a triceps push-up.',
+  ),
+  ex(
+    'Triceps "wings" (2-3 lb)',
+    '3×20',
+    'Hinge forward slightly, arms straight back by your hips, palms up. Pulse the arms up and back.',
+  ),
+  ex(
+    'Plank to pike',
+    '3×10',
+    'High plank, then lift the hips into a pike (downward dog) and lower back to plank with control.',
+  ),
+  ex(
+    'Push-up to side plank',
+    '3×6 per side',
+    'One push-up, then rotate into a side plank with the top arm reaching to the ceiling. Return and switch sides.',
+  ),
+]
+
+const BALLERINA_QUADS: Exercise[] = [
+  ex(
+    'Warm-up: relevés + leg sweeps',
+    '3 min',
+    'Holding the barre: 15 slow relevés (rise onto the balls of the feet), then 10 front-to-side leg sweeps per side.',
+  ),
+  ex(
+    'Second-position plié squat with relevé',
+    '3×15',
+    'Wide stance, toes turned out. Sink into a plié, rise onto the toes at the bottom, lower the heels, press up to stand.',
+  ),
+  ex(
+    'Curtsy lunge',
+    '3×12 per side',
+    'Step one leg diagonally behind the other and bend both knees. Front knee tracks over the toes. Light DBs optional.',
+  ),
+  ex(
+    'Relevé calf raises',
+    '3×20',
+    'In first position, rise high onto the balls of the feet, hold 1s, lower slowly. Do them on one leg to make it harder.',
+  ),
+  ex(
+    'Wall-sit pulses',
+    '3×30s',
+    'Back on the wall, thighs about parallel. Pulse an inch up and down, or hold still in relevé (heels lifted).',
+  ),
+  ex(
+    'Standing lateral leg sweeps',
+    '3×15 per side',
+    'Tall at the barre, sweep the straight leg out to the side and back with control. Standing hip stays level.',
+  ),
+]
+
 function day1(p: PhaseDose, color: string): WorkoutDay {
   return {
     slot: 'Day 1',
@@ -157,6 +259,9 @@ function day1(p: PhaseDose, color: string): WorkoutDay {
         'On your back, soles together, knees wide. Pump the hips up, squeeze hard at the top.',
       ),
     ],
+    altLabel: 'Option B: Ballerina - Glutes & Hamstrings (~30 min)',
+    altType: 'Pilates',
+    alts: BALLERINA_GLUTES_HAMS,
   }
 }
 
@@ -200,6 +305,9 @@ function lowerQuads(p: PhaseDose, color: string): WorkoutDay {
         "Loop band above knees or at ankles. Stay low, toes forward, don't let the feet touch.",
       ),
     ],
+    altLabel: 'Option B: Ballerina - Glutes, Quads & Balance (~30 min)',
+    altType: 'Pilates',
+    alts: BALLERINA_QUADS,
   }
 }
 
@@ -258,8 +366,39 @@ function upperPush(p: PhaseDose, color: string): WorkoutDay {
         'High plank, feet wide. Tap the opposite shoulder without letting the hips rock.',
       ),
     ],
+    altLabel: 'Option B: Ballerina - Arms, Shoulders & Core (~30 min)',
+    altType: 'Pilates',
+    alts: BALLERINA_ARMS,
   }
 }
+
+const BALLERINA_BACK: Exercise[] = [
+  ex(
+    'Opposite arm & leg lift (face down)',
+    '3×20 (alternating)',
+    'Lying face down, forehead hovering. Lift the right arm and left leg a few inches, reaching long rather than high, then switch. Hips stay heavy on the mat.',
+  ),
+  ex(
+    'Reverse crunches, alternating legs + upper back',
+    '3×20 (alternating)',
+    'On your back, lower back pressed down. Curl the head and shoulders up as one knee draws in toward the chest, lower, switch legs.',
+  ),
+  ex(
+    'First position to allongé arms (5 lb)',
+    '3×20',
+    'Stand tall, 5 lb DBs. Arms rounded in front at chest height (first position), then open them wide and long to the sides (allongé), squeezing the shoulder blades back and down.',
+  ),
+  ex(
+    'Bench-supported fire hydrant kick',
+    '3×20 per side',
+    'Hands on the couch or a bench, knees on the floor. Lift the bent knee out to the side, kick the leg straight, bend back in and lower. Or swap in a kneeling side leg lift or hip abduction kick.',
+  ),
+  ex(
+    'Band face pulls (optional)',
+    '2-3×15-20',
+    'Long band anchored at face height (or a cable at the gym). Pull toward the eyes, elbows high, ending in a "double biceps" pose.',
+  ),
+]
 
 function upperPull(p: PhaseDose, color: string): WorkoutDay {
   return {
@@ -311,6 +450,9 @@ function upperPull(p: PhaseDose, color: string): WorkoutDay {
         'Dead bug: lower back stays pressed to the floor. Side plank: hips high, knees down to make it easier.',
       ),
     ],
+    altLabel: 'Option B: Ballerina - Back, Glutes & Posture (~30 min)',
+    altType: 'Pilates',
+    alts: BALLERINA_BACK,
   }
 }
 
@@ -416,7 +558,7 @@ function fullBody(p: PhaseDose, color: string): WorkoutDay {
   }
 }
 
-function conditioning(rounds: string, work: string, color: string): WorkoutDay {
+function conditioning(rounds: string, work: string, agility: string, color: string): WorkoutDay {
   return {
     slot: 'Day 6',
     type: 'Home',
@@ -429,6 +571,11 @@ function conditioning(rounds: string, work: string, color: string): WorkoutDay {
         'Conditioning circuit',
         `${rounds} rounds, ${work}`,
         'DB thruster, renegade row, push-up, DB swing, mountain climbers back-to-back. Rest 60s between rounds.',
+      ),
+      ex(
+        'Agility block',
+        agility,
+        'Skater hops, lateral shuffles (5 steps each way, touch the floor), single-leg hop and stick (hold the landing 2s), squat jump with a soft landing. Quality over speed: land quietly, knees over toes. Skip on rough days.',
       ),
       ex(
         'Banded hip thrust, 1.5 reps',
@@ -454,7 +601,7 @@ function buildWeek(
   note: string,
   nutr: string,
   p: PhaseDose,
-  d6: { rounds: string; work: string },
+  d6: { rounds: string; work: string; agility: string },
 ): WorkoutWeek {
   return {
     week,
@@ -469,7 +616,7 @@ function buildWeek(
       lowerQuads(p, color),
       upperPull(p, color),
       fullBody(p, color),
-      conditioning(d6.rounds, d6.work, color),
+      conditioning(d6.rounds, d6.work, d6.agility, color),
     ],
   }
 }
@@ -479,10 +626,10 @@ export const WORKOUT_PLAN: WorkoutWeek[] = [
     1,
     'Week 1 - Menstrual (about cycle days 1-5)',
     'var(--purple)',
-    'Train as normal if you feel fine - movement tends to ease cramps. On rough days drop 1 set from each exercise and keep the weights the same, or pick Option B (Pilates) on Days 5 and 6. A walk and a heat pack help too.',
+    "Train as normal if you feel fine - movement tends to ease cramps. On rough days drop 1 set from each exercise and keep the weights the same, or pick the day's Option B instead (Ballerina or Pilates). A walk and a heat pack help too.",
     'Stick to ~1,380 kcal. Magnesium-rich foods (dark chocolate, walnuts, spinach) help this week. For iron, have heme iron (red meat, poultry, fish) with a vitamin C source, and keep tea and coffee away from meals.',
     { main: 4, acc: 0, cue: 'Normal sets; drop one per exercise on rough days.', warmup: '5 min' },
-    { rounds: '4', work: '40s on / 20s off' },
+    { rounds: '4', work: '40s on / 20s off', agility: '2 rounds, 20s each move' },
   ),
   buildWeek(
     2,
@@ -491,7 +638,7 @@ export const WORKOUT_PLAN: WorkoutWeek[] = [
     'The push week. Add 1 set to the first lift of each strength day (Days 1-4), aim for the top of every rep range, and try your hardest progressions: slower tempo, 1.5 reps, a lower push-up incline. Conditioning at full intensity.',
     "Hit ~1,380 kcal with protein at every meal. Don't undereat on the harder training days.",
     { main: 5, acc: 0, cue: 'Push: top of the rep range, hardest progression.', warmup: '5 min' },
-    { rounds: '5', work: '40s on / 20s off' },
+    { rounds: '5', work: '40s on / 20s off', agility: '3 rounds, 20s each move' },
   ),
   buildWeek(
     3,
@@ -500,16 +647,16 @@ export const WORKOUT_PLAN: WorkoutWeek[] = [
     "Keep Week 2's weights, sets and reps - no new jumps in difficulty. Spend 2-3 extra minutes warming up and keep knees tracking over toes on lunges and squats.",
     'Energy needs rise slightly. Allow ~1,500 kcal on the lower-body days (Days 1 and 3) by adding a protein serving.',
     { main: 5, acc: 0, cue: 'Hold Week 2 loads; extra warm-up.', warmup: '8 min' },
-    { rounds: '4', work: '40s on / 20s off' },
+    { rounds: '4', work: '40s on / 20s off', agility: '2 rounds, 20s each move' },
   ),
   buildWeek(
     4,
     'Week 4 - Late luteal (about cycle days 22-28)',
     'var(--coral)',
-    'The maintain week. Same weights, 1 set fewer on everything - a built-in light week. Conditioning drops to 3 rounds of 30s on / 30s off, and Option B (Pilates) is a good pick on low-energy days. Hard cardio feels harder now because body temperature runs a bit higher.',
+    'The maintain week. Same weights, 1 set fewer on everything - a built-in light week. Conditioning drops to 3 rounds of 30s on / 30s off, and Option B (Ballerina or Pilates) is a good pick on low-energy days. Hard cardio feels harder now because body temperature runs a bit higher.',
     'Hunger often rises: go up to ~1,500 kcal with an extra protein serving rather than fighting it. Drink more water. Scale weight often reads higher this week from water - not fat.',
     { main: 3, acc: -1, cue: 'Same weights, one set fewer.', warmup: '5 min' },
-    { rounds: '3', work: '30s on / 30s off' },
+    { rounds: '3', work: '30s on / 30s off', agility: '2 rounds, 15s each move' },
   ),
 ]
 
