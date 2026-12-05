@@ -176,6 +176,7 @@ describe('TodayTab status', () => {
         onDateChange={() => {}}
         onOpenFood={() => {}}
         onOpenTrain={() => {}}
+        onOpenMeditate={() => {}}
       />,
     )
     const status = screen.getByText('82').closest('.train-summary__status')
@@ -195,6 +196,7 @@ describe('TodayTab status', () => {
         onDateChange={() => {}}
         onOpenFood={() => {}}
         onOpenTrain={() => {}}
+        onOpenMeditate={() => {}}
       />,
     )
     fireEvent.change(screen.getByPlaceholderText(/Cravings, how the workout felt/), {
@@ -222,6 +224,7 @@ describe('TodayTab status', () => {
         onDateChange={() => {}}
         onOpenFood={() => {}}
         onOpenTrain={() => {}}
+        onOpenMeditate={() => {}}
       />,
     )
     expect(await screen.findByText('64')).toBeInTheDocument()

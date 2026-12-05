@@ -465,6 +465,14 @@ export async function fetchOuraStress(date: string): Promise<OuraStress | null> 
   return items.find(s => s.day === date) ?? null
 }
 
+/** Daily stress for a date range (Insights' 8-week trend). */
+export async function fetchOuraStressRange(
+  startDate: string,
+  endDate: string,
+): Promise<OuraStress[]> {
+  return proxyFetchRange<OuraStress>('daily_stress', startDate, endDate)
+}
+
 export async function fetchOuraResilience(date: string): Promise<OuraResilience | null> {
   const items = await proxyFetch<OuraResilience>('daily_resilience', date)
   return items.find(r => r.day === date) ?? null

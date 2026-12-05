@@ -68,7 +68,7 @@ export function weeklySummaries(days: Record<string, DayData>, today: Date, n = 
 // ── This week's wins ─────────────────────────────────────────────
 
 export interface Win {
-  kind: 'pr' | 'workouts' | 'protein' | 'meditation' | 'progress'
+  kind: 'pr' | 'workouts' | 'protein' | 'meditation' | 'restored' | 'progress'
   icon: string
   text: string
   sub?: string
@@ -91,7 +91,12 @@ function prValue(p: ExerciseProgress, v: number): string {
 export function weekWins(
   days: Record<string, DayData>,
   today: Date,
-  opts: { protTarget: number; repTops: Map<string, number> },
+  opts: {
+    protTarget: number
+    repTops: Map<string, number>
+    /** Oura restored days this week (from stressWeeks), when connected */
+    restoredDays?: number
+  },
 ): Win[] {
   const [week, last] = weeklySummaries(days, today, 2)
   const wins: Win[] = []
@@ -154,6 +159,14 @@ export function weekWins(
 
   if (week.medMin > 0)
     wins.push({ kind: 'meditation', icon: '🧘', text: `${week.medMin} min of meditation` })
+
+  if (opts.restoredDays)
+    wins.push({
+      kind: 'restored',
+      icon: '😌',
+      text: `${opts.restoredDays} restored day${opts.restoredDays === 1 ? '' : 's'}`,
+      sub: 'Oura stress',
+    })
 
   const ready = progress.filter(p => progressionHint(p, opts.repTops)).length
   if (ready)

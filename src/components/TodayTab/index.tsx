@@ -15,6 +15,15 @@ import TrainSummary from '../TrackerTab/TrainSummary'
 import RemindersSection from '../TrackerTab/RemindersSection'
 import DayTimeline, { dayKeyOf } from './DayTimeline'
 import FoodCard from './FoodCard'
+import { StressChip, StressDetails, StressNudge } from './Stress'
+import {
+  dismissStressNudge,
+  loadStressDay,
+  shouldNudge,
+  stressAlert,
+  stressCache,
+} from '../../lib/stress'
+import type { StressDay } from '../../lib/stress'
 import { READINESS_CACHE_KEY } from '../../lib/storageKeys'
 import { DayHeader, Sheet } from '../common'
 
@@ -56,6 +65,7 @@ interface Props {
   onDateChange: (d: Date) => void
   onOpenFood: () => void
   onOpenTrain: () => void
+  onOpenMeditate: () => void
 }
 
 /**
@@ -63,13 +73,20 @@ interface Props {
  * readiness and the week streak) summaries, reminders, the Schedule timeline
  * and notes. Meditation has its own tab; Profile & targets lives in the user menu.
  */
-export default function TodayTab({ user, date, onDateChange, onOpenFood, onOpenTrain }: Props) {
+export default function TodayTab({
+  user,
+  date,
+  onDateChange,
+  onOpenFood,
+  onOpenTrain,
+  onOpenMeditate,
+}: Props) {
   // Bumped on any tracker / profile write (this tab, Train, background Oura import)
   const rev = useStoreRev()
   // Bumped when the Schedule sheet closes so the timeline re-reads edited blocks
   const [scheduleRev, setScheduleRev] = useState(0)
   const [ouraConnected, setOuraConnected] = useState(false)
-  const [sheet, setSheet] = useState<'schedule' | null>(null)
+  const [sheet, setSheet] = useState<'schedule' | 'stress' | null>(null)
   const [readiness, setReadiness] = useState<Record<string, OuraReadiness>>(() =>
     safeGet<Record<string, OuraReadiness>>(READINESS_CACHE_KEY, {}),
   )
@@ -95,6 +112,24 @@ export default function TodayTab({ user, date, onDateChange, onOpenFood, onOpenT
       })
       .catch(() => {})
   }, [key, ouraConnected, readiness])
+
+  // Oura stress for the viewed day; today's refreshes on open and when the app
+  // comes back to the foreground (the ring syncs through the day)
+  const [stress, setStress] = useState<Record<string, StressDay>>(stressCache)
+  const [alert, setAlert] = useState(stressAlert)
+  useEffect(() => {
+    if (!ouraConnected) return
+    const load = () =>
+      loadStressDay(key)
+        .then(d => d && setStress(all => ({ ...all, [key]: d })))
+        .catch(() => {})
+    load()
+    const onVisible = () => document.visibilityState === 'visible' && load()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [key, ouraConnected])
+  const stressDay = stress[key] ?? null
+  const nudge = isToday && stressDay && shouldNudge(stressDay, key, alert)
 
   const stats = bodyStatsStore.get()
   const wkSync = useOuraWorkoutSync(key, ouraConnected)
@@ -132,6 +167,14 @@ export default function TodayTab({ user, date, onDateChange, onOpenFood, onOpenT
     <>
       <DayHeader date={date} onDateChange={onDateChange} />
 
+      {nudge && (
+        <StressNudge
+          day={stressDay}
+          onMeditate={onOpenMeditate}
+          onDismiss={() => setAlert(dismissStressNudge(key, stressDay.highMin))}
+        />
+      )}
+
       <WeekStrip
         key={`strip-${rev}`}
         currentDate={date}
@@ -142,6 +185,8 @@ export default function TodayTab({ user, date, onDateChange, onOpenFood, onOpenT
         getDay={trackerStore.getDay}
         burnThreshold={significantBurnKcal(stats.tdeeKcal || 0)}
       />
+
+      {ouraConnected && <StressChip day={stressDay} onOpen={() => setSheet('stress')} />}
 
       <div className="flex flex-col gap-12">
         <FoodCard day={day} onOpenFood={onOpenFood} />
@@ -169,6 +214,20 @@ export default function TodayTab({ user, date, onDateChange, onOpenFood, onOpenT
           onSave={notes => save({ notes })}
         />
       </div>
+
+      {sheet === 'stress' && (
+        <Sheet title="Stress" onClose={() => setSheet(null)}>
+          <StressDetails
+            date={key}
+            day={stressDay}
+            onMeditate={() => {
+              setSheet(null)
+              onOpenMeditate()
+            }}
+            onAlertChange={setAlert}
+          />
+        </Sheet>
+      )}
 
       {sheet === 'schedule' && (
         <Sheet

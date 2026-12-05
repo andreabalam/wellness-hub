@@ -62,6 +62,7 @@ const renderToday = () =>
       onDateChange={() => {}}
       onOpenFood={() => {}}
       onOpenTrain={() => {}}
+      onOpenMeditate={() => {}}
     />,
   )
 
