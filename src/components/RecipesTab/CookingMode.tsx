@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import type { Recipe } from '../../data/recipes'
+import { useScrollLock } from '../../hooks/useScrollLock'
 
 interface Props {
   recipe: Recipe
@@ -7,6 +8,7 @@ interface Props {
 }
 
 export default function CookingMode({ recipe: r, onClose }: Props) {
+  useScrollLock()
   const [checkedIngs, setCheckedIngs] = useState<Set<number>>(new Set())
   const [currentStep, setCurrentStep] = useState(0)
   const [stepMode, setStepMode] = useState(false)
