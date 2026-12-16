@@ -7,6 +7,14 @@ import { activeWorkoutPlan } from '../../hooks/activePlan'
 import { cycleHistory, weeklySummaries, weekWins } from '../../lib/insights'
 import type { WeekSummary } from '../../lib/insights'
 import { planRepTops } from '../../lib/workoutProgress'
+import {
+  fmtStressMin,
+  loadStressHistory,
+  meditationVsStress,
+  stressCache,
+  stressWeeks,
+} from '../../lib/stress'
+import type { StressDay } from '../../lib/stress'
 import { isOuraConnected } from '../../lib/oura'
 import { safeGet } from '../../lib/storage'
 import { workoutWeekStats } from '../../lib/workoutWeeks'
@@ -107,12 +115,22 @@ export default function InsightsTab({ user }: { user: User | null }) {
   // Not connected → the Oura section opens on the connect screen
   const [ouraConnected, setOuraConnected] = useState<boolean | null>(null)
 
+  const [stress, setStress] = useState<Record<string, StressDay>>(stressCache)
+
   useEffect(() => {
     if (!user) return
     isOuraConnected()
       .then(setOuraConnected)
       .catch(() => {})
   }, [user])
+
+  // 8 weeks of Oura daily stress for the trend (cached; refetched twice a day)
+  useEffect(() => {
+    if (!ouraConnected) return
+    loadStressHistory()
+      .then(setStress)
+      .catch(() => {})
+  }, [ouraConnected])
 
   if (!user) {
     return (
@@ -122,8 +140,8 @@ export default function InsightsTab({ user }: { user: User | null }) {
           Sign in to see <em className="text-teal">Insights</em>
         </div>
         <div className="guest-gate-cta__body">
-          Weekly trends for food, workouts, sleep and energy, your workout streak and cycle history,
-          plus your Oura dashboard.
+          Weekly trends for food, workouts, stress and meditation, your workout streak and cycle
+          history, plus your Oura dashboard.
         </div>
       </div>
     )
@@ -134,9 +152,13 @@ export default function InsightsTab({ user }: { user: User | null }) {
   const [thisWeek] = weeks as [WeekSummary]
   const targets = macroTargets()
   const stats = bodyStatsStore.get()
+  const sWeeks = stressWeeks(stress, today, 8)
+  const hasStress = sWeeks.some(w => w.highAvg != null)
+  const medStress = hasStress ? meditationVsStress(stress, days) : null
   const wins = weekWins(days, today, {
     protTarget: targets.prot,
     repTops: planRepTops(activeWorkoutPlan()),
+    restoredDays: sWeeks[0].restoredDays,
   })
   const cycleOn = stats.cycleType !== 'none'
   const cycle = cycleOn
@@ -206,6 +228,15 @@ export default function InsightsTab({ user }: { user: User | null }) {
             unit=" min"
             direction="up-good"
           />
+          {hasStress && (
+            <TrendRow
+              label="High stress / day"
+              sub="Oura"
+              values={sWeeks.map(w => w.highAvg)}
+              unit=" min"
+              direction="down-good"
+            />
+          )}
         </ul>
         <div className="train-plan-hint">
           Food averages the days you logged it
@@ -213,6 +244,14 @@ export default function InsightsTab({ user }: { user: User | null }) {
             ` — food was logged on ${thisWeek.foodDays} day${thisWeek.foodDays === 1 ? '' : 's'} this week`}
           .
         </div>
+        {medStress && (
+          <div className="train-plan-hint">
+            🧘 On days you meditated, high stress averaged{' '}
+            <strong className="text-default">{fmtStressMin(medStress.withMed)}</strong> vs{' '}
+            <strong className="text-default">{fmtStressMin(medStress.without)}</strong> on other
+            days ({medStress.medDays} vs {medStress.otherDays} days, last 8 weeks).
+          </div>
+        )}
       </section>
 
       <section className="insights-section" aria-labelledby="ins-train">
