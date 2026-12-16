@@ -449,6 +449,7 @@ export default function App() {
               onDateChange={setDayDate}
               onOpenFood={() => setActive('food')}
               onOpenTrain={() => setActive('workouts')}
+              onOpenMeditate={() => setActive('meditate')}
             />
           )}
         </div>

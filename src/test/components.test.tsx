@@ -4185,6 +4185,7 @@ function TodayHarness({
       onDateChange={setDate}
       onOpenFood={onOpenFood}
       onOpenTrain={onOpenTrain}
+      onOpenMeditate={() => {}}
     />
   )
 }
@@ -4200,6 +4201,7 @@ describe('TodayTab', () => {
         onDateChange={() => {}}
         onOpenFood={() => {}}
         onOpenTrain={() => {}}
+        onOpenMeditate={() => {}}
       />,
     )
     expect(screen.getByText(/Sign in to see/)).toBeInTheDocument()
