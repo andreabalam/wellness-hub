@@ -1,0 +1,1 @@
+import{r as e}from"./react-ffoDOej_.js";var t=e(),n=0,r=null;function i(e=!0){(0,t.useEffect)(()=>{if(!e)return;let t=document.documentElement,i=document.body;return n++===0&&(r={html:t.style.overflow,body:i.style.overflow},t.style.overflow=`hidden`,i.style.overflow=`hidden`),()=>{--n===0&&r&&(t.style.overflow=r.html,i.style.overflow=r.body,r=null)}},[e])}export{i as t};
