@@ -476,6 +476,8 @@
   z-index: 600;
   background: var(--bg);
   overflow-y: auto;
+  // Keep scrolling inside the overlay: never chain to the page behind it
+  overscroll-behavior: contain;
 }
 .cooking-topbar {
   position: sticky;

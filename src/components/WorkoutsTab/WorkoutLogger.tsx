@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { LoggedExercise, LoggedSet } from '../../data/tracker'
 import { trackerStore } from '../../hooks/useStore'
+import { useScrollLock } from '../../hooks/useScrollLock'
 import { fmtSets, lastPerformance } from '../../lib/workoutLog'
 import type { WorkoutDraft } from '../../lib/workoutLog'
 
@@ -205,6 +206,7 @@ interface Props {
 
 /** Set-by-set workout logger. Every change is saved to the draft by the parent. */
 export default function WorkoutLogger({ draft, onChange, onClose, onFinish, onDiscard }: Props) {
+  useScrollLock()
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000)
