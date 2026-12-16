@@ -138,7 +138,7 @@ describe('progressionHint', () => {
   })
 
   it('suggests a harder version for bodyweight exercises; none off-plan', () => {
-    const lunge = 'Deficit reverse lunge'
+    const lunge = 'Sliding reverse lunge'
     expect(
       hintFor({ '2026-10-01': day(session([ex(lunge, [10, undefined], [10, undefined])])) }, lunge),
     ).toEqual({ kind: 'harder', top: 10, sets: 2 })

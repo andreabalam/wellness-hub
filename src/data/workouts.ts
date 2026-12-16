@@ -42,7 +42,7 @@ export interface PlanNote {
  * weeks don't carry this version is treated as outdated and the built-in plan
  * is shown instead — so a new release actually reaches signed-in users.
  */
-export const WORKOUT_PLAN_VERSION = 4
+export const WORKOUT_PLAN_VERSION = 5
 
 // ── Cycle-synced plan builders ───────────────────────────────────
 // A 6-workout rotation, followed in order from where you left off (not by
@@ -68,31 +68,38 @@ interface PhaseDose {
 
 const sets = (base: number, p: PhaseDose) => Math.max(2, base + p.acc)
 
+/** Day 6 Option B: low-impact cardio + core (no jumping) */
 const PILATES_B: Exercise[] = [
+  ex('Warm-up march with arm reaches', '3 min', 'March in place, reaching the arms overhead.'),
   ex(
-    'Supine breathing',
-    '2 min',
-    'Knees bent, feet flat. Breathe into the sides and back of the ribs; let the belly soften.',
+    'Squat to overhead reach',
+    '3×40s',
+    'Circuit: this and the next three moves back to back, 40s each, 30s rest, 3 rounds. Squat down, stand and sweep the arms overhead.',
   ),
   ex(
-    'Pelvic curl',
-    '8 reps',
-    'Peel the spine up one vertebra at a time into a bridge, then roll down the same way.',
+    'Standing knee-to-elbow crunch',
+    '3×40s',
+    'Hands behind the head. Lift one knee and bring the opposite elbow toward it; alternate at a steady pace.',
   ),
   ex(
-    'Supine knee drops',
+    'Plank to downward dog',
+    '3×40s',
+    'From a high plank, push the hips up and back into downward dog, then return to plank.',
+  ),
+  ex(
+    'Alternating reverse lunge with reach',
+    '3×40s',
+    'Step back into a lunge and reach both arms overhead, return, switch legs.',
+  ),
+  ex(
+    'Single-leg stretch',
     '10 per side',
-    'Knees together, let them fall slowly to one side and back. Shoulders stay down.',
+    'Head up, pull one knee in while the other leg extends long. Switch with control.',
   ),
   ex(
-    'Single-leg circles',
-    '5 each direction per leg',
-    'Small and slow. Pelvis stays completely still; circle from the hip socket.',
-  ),
-  ex(
-    'Clamshells',
-    '2×15 per side',
-    'Loop band above knees optional. Hips stacked, top knee opens without rolling back.',
+    'Double-leg stretch',
+    '8 reps',
+    'Head up, hug the knees in, then reach the arms overhead and legs long at the same time; circle the arms back to the knees.',
   ),
   ex(
     'Bird-dog',
@@ -100,16 +107,10 @@ const PILATES_B: Exercise[] = [
     'All fours. Reach opposite arm and leg long, hold, return without shifting the hips.',
   ),
   ex(
-    'Rolling like a ball',
-    '8 reps',
-    'Hug the shins and rock back to the shoulder blades and up. Or just rock gently hugging the knees.',
-  ),
-  ex(
     'Mermaid side stretch',
     '4 per side',
     'Seated with legs to one side, reach the opposite arm overhead and breathe into the side of the ribs.',
   ),
-  ex("Child's pose to cat-cow flow", '3 min', 'Flow slowly between the two to finish.'),
 ]
 
 // Ballet-inspired Option Bs: light (or no) weights, high reps, slow control.
@@ -290,9 +291,9 @@ function lowerQuads(p: PhaseDose, color: string): WorkoutDay {
         'Hold one DB at the chest. Sit between the heels, pause, drive up.',
       ),
       ex(
-        'Deficit reverse lunge',
+        'Sliding reverse lunge',
         `${sets(3, p)}×10 per side`,
-        'Front foot on a book or low step. Step back into a deep lunge, keep weight in the front heel.',
+        'Back foot on a towel (hard floor) or a paper plate (carpet). Slide it back into a deep lunge with the weight in the front heel, then pull it back in.',
       ),
       ex(
         'Lateral lunge',
@@ -389,9 +390,14 @@ const BALLERINA_BACK: Exercise[] = [
     'Stand tall, 5 lb DBs. Arms rounded in front at chest height (first position), then open them wide and long to the sides (allongé), squeezing the shoulder blades back and down.',
   ),
   ex(
-    'Bench-supported fire hydrant kick',
-    '3×20 per side',
-    'Hands on the couch or a bench, knees on the floor. Lift the bent knee out to the side, kick the leg straight, bend back in and lower. Or swap in a kneeling side leg lift or hip abduction kick.',
+    'Bent-over swan arms (5 lb)',
+    '3×15',
+    'Hinge forward with a flat back, arms hanging. Open the arms out to the sides like wings, squeeze the shoulder blades, lower slowly.',
+  ),
+  ex(
+    'Second-position biceps curl (5 lb)',
+    '3×15',
+    'Arms out to the sides at shoulder height, palms up. Curl the DBs toward the shoulders and extend back out; elbows stay lifted.',
   ),
   ex(
     'Band face pulls (optional)',
@@ -450,48 +456,53 @@ function upperPull(p: PhaseDose, color: string): WorkoutDay {
         'Dead bug: lower back stays pressed to the floor. Side plank: hips high, knees down to make it easier.',
       ),
     ],
-    altLabel: 'Option B: Ballerina - Back, Glutes & Posture (~30 min)',
+    altLabel: 'Option B: Ballerina - Back, Arms & Core (~30 min)',
     altType: 'Pilates',
     alts: BALLERINA_BACK,
   }
 }
 
+/** Day 5 Option B: full body (legs, glutes, push, shoulders, back, core) */
 const PILATES_A: Exercise[] = [
-  ex('Pelvic curl', '8 reps', 'Slow bridge, peeling the spine up and down one vertebra at a time.'),
   ex(
     'The Hundred',
     '100 pumps',
     'Head and shoulders up, arms pumping. Breathe in 5 pumps, out 5. Bend knees to tabletop if the lower back lifts.',
   ),
   ex(
-    'Single-leg stretch',
-    '10 per side',
-    'Head up, pull one knee in while the other leg extends long. Switch with control.',
+    'Roll-up',
+    '6 reps',
+    'Lying long, arms overhead. Peel up one vertebra at a time to reach for the toes, roll back down the same way. Bend the knees to make it easier.',
   ),
   ex(
-    'Criss-cross',
-    '10 per side, slow',
-    'Rotate the ribs toward the bent knee, hold 1s each side. Elbows stay wide.',
+    'Pilates squat with heel lift',
+    '2×12',
+    'Feet hip-width, arms reaching forward. Sit back into a squat, stand and rise onto the toes, lower the heels slowly.',
   ),
   ex(
-    'Side-lying series (loop band above knees)',
-    '10-15 each move per side',
-    'Leg lifts, front/back kicks, clamshells, small circles. Hips stacked, waist lifted off the mat.',
+    'Single-leg bridge',
+    '2×10 per side',
+    'One foot flat, the other leg reaching to the ceiling. Lift the hips without letting them tilt.',
   ),
   ex(
-    'Single-leg kicks (prone)',
-    '8 per side',
-    'On your forearms, chest lifted. Kick one heel to your butt twice, switch.',
+    'Pilates push-up (walk-out)',
+    '2×5',
+    'Roll down to the floor, walk the hands out to a plank, do 1-3 push-ups (knees down is fine), walk back and roll up.',
   ),
   ex(
-    'Swan prep',
-    '8 reps',
-    'Face down, hands under shoulders. Small back extension using the back muscles, not the arms.',
+    'Side-lying leg series (loop band above knees)',
+    '10 each move per side',
+    'Leg lifts, clamshells, small circles. Hips stacked, waist lifted off the mat.',
   ),
   ex(
-    'Kneeling side kicks',
-    '10 per side',
-    'One hand and knee down, top leg at hip height. Kick forward and back without the torso moving.',
+    'Standing arm series (light DBs)',
+    '8 each move',
+    'Hug-a-tree, overhead press, chest expansion (arms sweep back), one after another without resting.',
+  ),
+  ex(
+    'Swimming',
+    '3×20 counts',
+    'Face down, arms and legs long and hovering. Flutter opposite arm and leg; breathe in for 5 counts, out for 5.',
   ),
   ex(
     'Teaser prep',
@@ -552,7 +563,7 @@ function fullBody(p: PhaseDose, color: string): WorkoutDay {
         'High plank on the DBs, feet wide. Row one DB without twisting the hips.',
       ),
     ],
-    altLabel: 'Option B: Pilates A - Glutes & Core (~40 min)',
+    altLabel: 'Option B: Pilates A - Full Body (~40 min)',
     altType: 'Pilates',
     alts: PILATES_A,
   }
@@ -565,17 +576,57 @@ function conditioning(rounds: string, work: string, agility: string, color: stri
     label: 'Conditioning + Core',
     time: '30-35 min',
     color,
-    solin: `${rounds} rounds, ${work}. Keeps the heart rate up for fat loss while the upper body keeps working.`,
+    solin: `Circuit: the 5 moves from DB thruster to mountain climbers back to back, ${work}, 60s rest after each round, ${rounds} rounds. Then the agility moves (${agility}; skip them on rough days). Keeps the heart rate up for fat loss while the whole body keeps working.`,
     exs: [
       ex(
-        'Conditioning circuit',
-        `${rounds} rounds, ${work}`,
-        'DB thruster, renegade row, push-up, DB swing, mountain climbers back-to-back. Rest 60s between rounds.',
+        'Warm-up',
+        '5 min',
+        'March or jog in place 2 min, 10 bodyweight squats, 5 inchworms, 10 arm circles each way.',
       ),
       ex(
-        'Agility block',
+        'DB thruster',
+        `${rounds} rounds, ${work}`,
+        'One DB in each hand at the shoulders. Squat, then drive up and press overhead in one move.',
+      ),
+      ex(
+        'Renegade row',
+        `${rounds} rounds, ${work}`,
+        'High plank on the DBs, feet wide. Alternate rows without twisting the hips; knees down to make it easier.',
+      ),
+      ex(
+        'Push-up to T rotation',
+        `${rounds} rounds, ${work}`,
+        'One push-up, then rotate into a side plank with the top arm to the ceiling; alternate sides. Hands on the couch to make it easier.',
+      ),
+      ex(
+        'DB swing',
+        `${rounds} rounds, ${work}`,
+        'One DB held by the end with both hands. Hinge, swing it between the legs, snap the hips forward to float it to chest height. The power comes from the hips, not the arms.',
+      ),
+      ex(
+        'Mountain climbers',
+        `${rounds} rounds, ${work}`,
+        'High plank, drive the knees toward the chest at a steady pace. Step them in slowly to make it easier.',
+      ),
+      ex(
+        'Skater hops',
         agility,
-        'Skater hops, lateral shuffles (5 steps each way, touch the floor), single-leg hop and stick (hold the landing 2s), squat jump with a soft landing. Quality over speed: land quietly, knees over toes. Skip on rough days.',
+        'Leap sideways onto one foot, the other leg sweeping behind, and stick the landing before hopping back. Step instead of hopping to make it easier.',
+      ),
+      ex(
+        'Lateral shuffle + floor touch',
+        agility,
+        'Stay low, shuffle 5 steps one way and touch the floor, then 5 steps back. Feet never cross.',
+      ),
+      ex(
+        'Single-leg hop and stick',
+        agility,
+        'Small hop forward on one foot, land softly and hold 2s, knee over toes. Alternate legs.',
+      ),
+      ex(
+        'Squat jump',
+        agility,
+        'Squat, jump up, land quietly back into the squat. Swap for a fast bodyweight squat on rough days.',
       ),
       ex(
         'Banded hip thrust, 1.5 reps',
@@ -583,12 +634,22 @@ function conditioning(rounds: string, work: string, agility: string, color: stri
         'Go halfway back down and up again before finishing each rep. Band above knees.',
       ),
       ex(
-        'Core trio',
-        '2 rounds',
-        'Hollow hold 20-30s (knees bent to make it easier), bird-dog 8 per side, side plank 20s per side.',
+        'Hollow hold',
+        '2×20-30s',
+        'Lower back pressed to the floor, arms and legs reaching long. Bend the knees to make it easier.',
+      ),
+      ex(
+        'Bird-dog',
+        '2×8 per side, 2s hold',
+        'All fours. Reach opposite arm and leg long, hold, return without shifting the hips.',
+      ),
+      ex(
+        'Side plank',
+        '2×20s per side',
+        'Hips high, body in one line. Knees down to make it easier.',
       ),
     ],
-    altLabel: 'Option B: Pilates B - Restorative (~30 min)',
+    altLabel: 'Option B: Pilates B - Low-impact Cardio & Core (~30 min)',
     altType: 'Pilates',
     alts: PILATES_B,
   }
